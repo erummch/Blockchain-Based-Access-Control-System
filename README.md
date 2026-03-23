@@ -72,6 +72,11 @@ git push -u origin main
 
 Workflow: [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md).
 
+## Troubleshooting
+
+- **`Internal Server Error` on login:** Restart the API after updating code. If you previously used another password-hashing library, **delete** `backend/bac_access.db` and register again (old password hashes may be invalid for the current `bcrypt` verifier).
+- **Login works in Swagger but not in the app:** Start the API from the **`backend/`** folder so `bac_access.db` is created next to the app, and keep the UI dev server running (`npm run dev`) so `/api` proxies to port **8000**.
+
 ## Security notes (demo)
 
 - Change `SECRET_KEY` via environment variable for any shared deployment.
