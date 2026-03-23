@@ -15,7 +15,7 @@ Course project — **9 weeks** (Week 1 complete; **Week 2** scope implemented in
 ## Week 2 summary
 
 - **Front-end (~20%, all contribute):** Login / Register, role home pages — **Admin**, **Member**, **Staff**.
-- **Back-end:** Password hashing + JWT; biometric **template hash** storage (no raw biometrics on disk).
+- **Back-end:** Password hashing (`bcrypt`) + JWT; biometric **template hash** storage (no raw biometrics on disk).
 - **Engineering:** Python + Jupyter-ready dependencies, Git workflow doc, documentation layout under `docs/`.
 
 Detailed **per-member tasks:** [docs/WEEK2_TEAM_TASKS.md](docs/WEEK2_TEAM_TASKS.md).

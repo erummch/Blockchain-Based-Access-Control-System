@@ -37,8 +37,8 @@ export default function AdminPage() {
       <section className="panel">
         <h2>Authentication data</h2>
         <p className="muted small">
-          Passwords are hashed server-side (bcrypt). Biometric enrollment stores only a SHA-256 hash of the device template
-          blob — never raw images.
+          Passwords are hashed server-side with bcrypt. Biometric enrollment stores only a SHA-256 hash of the device
+          template blob — never raw images.
         </p>
         <ul className="kv">
           <li>

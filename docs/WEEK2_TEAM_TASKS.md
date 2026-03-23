@@ -18,7 +18,7 @@ Everyone should run the app once and attend the Week 2 meeting with one short de
 
 | Member | Student ID | Primary deliverables |
 |--------|------------|----------------------|
-| **Irfan Ali** | CIHE240571 | **Backend auth core:** JWT issuance, password verify/hash (`passlib` bcrypt), `/auth/login`, `/auth/register`; environment variables (`SECRET_KEY`). |
+| **Irfan Ali** | CIHE240571 | **Backend auth core:** JWT issuance, password verify/hash (`bcrypt`), `/auth/login`, `/auth/register`; environment variables (`SECRET_KEY`). |
 | **Samanja** | CIHE240553 | **Backend identity model:** SQLAlchemy `User` fields, role enum (`admin` / `member` / `staff`), biometric columns (`biometric_template_hash`, timestamps, notes); `/auth/biometric/*` contract. |
 | **Suman** | CIHE240590 | **Front-end auth shell:** Login / Register tabs, `AuthContext`, token storage, API helper (`src/api.js`), routing to role paths. |
 | **Erum** | CIHE250268 | **Front-end role views:** Admin / Member / Staff pages, shared layout, Member “simulate biometric enroll” demo wired to API. |
