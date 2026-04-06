@@ -1,0 +1,255 @@
+================================================================================
+BLOCKCHAIN-BASED ACCESS CONTROL SYSTEM (BAC)
+WEEK 3 INDIVIDUAL WEEKLY REPORTS (BRIEF)
+Team: Irfan Ali, Samanja, Suman, Erum, Aditi
+================================================================================
+
+NOTE: Supervisor feedback sections use placeholders where no meeting has occurred yet.
+Sign and date each section before submission.
+
+================================================================================
+MEMBER 1: IRFAN ALI (CIHE240571)
+================================================================================
+
+1. Summary of Weekly Progress
+   • Progress: Week 3 extended authentication to four roles (admin, user, auditor, viewer)
+     while keeping JWT login/register and bcrypt password handling. Aligned protected
+     routes with new role enums.
+   • Key achievements: Login and token flow remain stable; admin-only POST /access/grant
+     is secured with require_roles(UserRole.ADMIN); integration tested via API /docs and UI.
+   • Milestone: End-to-end grant recorded on chain only when admin is authenticated.
+
+2. Functions/Procedures Implemented
+   • Backend: auth_core.verify_password, create_access_token, require_roles (used by
+     access.py and chain.py routers); routers/auth.py login register paths updated to
+     UserRole.USER fallback.
+   • Example (concept): grant_folder_access in backend/app/routers/access.py appends
+     a folder_grant payload after require_roles(UserRole.ADMIN).
+   • Tested: Yes, via FastAPI OpenAPI (/docs), manual register/login, and admin grant POST.
+
+3. Challenges Faced & Problem-Solving Approach
+   • Challenge: Role rename from Week 2 (member/staff) could break old tokens or DB rows.
+   • Approach: Rely on startup migration in startup_tasks.py (member to user, staff to
+     auditor) and document db reset if SQLite enum conflicts appear.
+   • External help: None required; team aligned on README troubleshooting.
+
+4. Feedback from Supervisor & How It Was Addressed
+   • Summary: [Not yet received / insert after supervisor meeting]
+   • Actions taken: [To be filled]
+   • Pending: [To be filled]
+
+5. Plan for Next Week
+   • Tighten authorization (e.g., restrict GET /folders if required by brief), optional
+     refresh tokens, begin alignment with blockchain or smart-contract layer if Week 4
+     specifies it.
+   • Deliverables: [per Week 4 brief]
+   • Risks: Schema drift; plan small migrations or documented db reset.
+
+6. Additional Notes or Requests for Supervisor
+   • Confirm whether "on-chain" for mid-trimester must be a public ledger or an
+     append-only hash chain in the application database is acceptable for grading.
+
+7. Progress Status Checklist
+Task                              Completed? (Yes/No)    Comments
+Implemented planned functions/modules     Yes          Auth + admin grant protection
+Addressed supervisor feedback             No           Pending meeting
+Tested implemented features              Yes          Manual API and UI checks
+Updated documentation                    Yes          backend/README routes
+Identified next week's tasks             Yes          Pending Week 4 spec
+
+Student Signature: _______________    Date: _______________
+
+
+================================================================================
+MEMBER 2: SAMANJA (CIHE240553)
+================================================================================
+
+1. Summary of Weekly Progress
+   • Progress: Designed and implemented the data side of folder access: Folder catalog,
+     ChainBlock ledger, PermissionLevel enum, and chain replay rules.
+   • Key achievements: folder_grant payloads stored append-only; replay_folder_grants
+     yields effective ACL per email; verify_chain checks hash linkage.
+   • Milestone: Seeded folders (finance, research, hr, projects) and genesis block on
+     startup.
+
+2. Functions/Procedures Implemented
+   • backend/app/models.py: UserRole, PermissionLevel, Folder, ChainBlock
+   • backend/app/chain_service.py: append_block, ensure_genesis, replay_folder_grants,
+     verify_chain, level_capability_summary, compute_block_hash
+   • backend/app/startup_tasks.py: seed_folders, migrate_legacy_user_roles, run_startup_tasks
+   • Example: replay builds dict grantee_email -> folder_id -> level (last grant wins).
+   • Tested: Yes, chain verify after multiple grants; spot-check payloads in Auditor UI.
+
+3. Challenges Faced & Problem-Solving Approach
+   • Challenge: Canonical JSON for stable hashes across key order.
+   • Approach: canonical_json(payload) with sort_keys=True in chain_service.py.
+   • External help: None.
+
+4. Feedback from Supervisor & How It Was Addressed
+   • Summary: [Not yet received / insert after supervisor meeting]
+   • Actions taken: [To be filled]
+   • Pending: [To be filled]
+
+5. Plan for Next Week
+   • Optional: revoke action on chain, folder CRUD for admins, export chain audit report.
+   • Map Week 4 requirements to schema changes early.
+
+6. Additional Notes or Requests for Supervisor
+   • Request clarity on minimum audit fields required in each chain block for assessment.
+
+7. Progress Status Checklist
+Task                              Completed? (Yes/No)    Comments
+Implemented planned functions/modules     Yes          Models + chain_service + startup
+Addressed supervisor feedback             No           Pending meeting
+Tested implemented features              Yes          Verify + replay checks
+Updated documentation                    Yes          architecture.md Week 3
+Identified next week's tasks             Yes          Awaiting Week 4
+
+Student Signature: _______________    Date: _______________
+
+
+================================================================================
+MEMBER 3: SUMAN (CIHE240590)
+================================================================================
+
+1. Summary of Weekly Progress
+   • Progress: Rebuilt routing and navigation for four roles; login/register now offers
+     user, viewer, auditor, admin; legacy /member and /staff redirect to /user and /auditor.
+   • Key achievements: App.jsx RoleRoute pattern; central api.js for folders, access,
+     chain; AuthContext unchanged except consumers.
+   • Milestone: User lands on correct dashboard after login based on /auth/me role.
+
+2. Functions/Procedures Implemented
+   • frontend/src/App.jsx: routes for /admin, /user, /auditor, /viewer, redirects
+   • frontend/src/api.js: fetchFolders, fetchMyAccess, grantFolderAccess,
+     fetchChainBlocks, verifyChain
+   • frontend/src/pages/LoginPage.jsx: role select and Week 3 label
+   • Tested: Yes, npm run build successful; manual navigation per role.
+
+3. Challenges Faced & Problem-Solving Approach
+   • Challenge: Avoiding infinite useEffect loops when loading admin folder default.
+   • Approach: AdminPage load callback uses setFolderId(prev => prev || firstId) with
+     stable deps.
+   • External help: None.
+
+4. Feedback from Supervisor & How It Was Addressed
+   • Summary: [Not yet received / insert after supervisor meeting]
+   • Actions taken: [To be filled]
+   • Pending: [To be filled]
+
+5. Plan for Next Week
+   • Add loading/error UX, optional route guards message, align with any new Week 4 APIs.
+
+6. Additional Notes or Requests for Supervisor
+   • None unless UI accessibility or specific browser support is required for demo.
+
+7. Progress Status Checklist
+Task                              Completed? (Yes/No)    Comments
+Implemented planned functions/modules     Yes          Routing + API client
+Addressed supervisor feedback             No           Pending meeting
+Tested implemented features              Yes          Build + manual walkthrough
+Updated documentation                    Yes          Referenced in README Week 3
+Identified next week's tasks             Yes          Pending Week 4
+
+Student Signature: _______________    Date: _______________
+
+
+================================================================================
+MEMBER 4: ERUM (CIHE250268)
+================================================================================
+
+1. Summary of Weekly Progress
+   • Progress: Delivered four distinct dashboards: Admin (grant form + explainer), User
+     (my access table + biometric demo), Auditor (blocks + verify), Viewer (my access +
+     explainer).
+   • Key achievements: AccessLevelsExplainer.jsx for Full control vs Read/Write vs read;
+     RoleLayout accents for viewer; chain card UI for auditor.
+   • Milestone: Demo path: admin grants to second user; user sees table; auditor sees
+     growing block list with valid=true.
+
+2. Functions/Procedures Implemented
+   • frontend/src/pages/AdminPage.jsx: grant form, AccessLevelsExplainer embed
+   • frontend/src/pages/UserPage.jsx: fetchMyAccess table, biometric simulate
+   • frontend/src/pages/AuditorPage.jsx: fetchChainBlocks, verifyChain display
+   • frontend/src/pages/ViewerPage.jsx: read-focused copy, grants list
+   • frontend/src/components/AccessLevelsExplainer.jsx
+   • frontend/src/styles.css: explainer grid, data-table, chain-scroll, viewer accent
+   • Tested: Yes, manual UI pass across roles.
+
+3. Challenges Faced & Problem-Solving Approach
+   • Challenge: Presenting chain payloads readably without overwhelming non-technical viewers.
+   • Approach: JSON in scrollable chain-card with monospace and truncation in header.
+   • External help: None.
+
+4. Feedback from Supervisor & How It Was Addressed
+   • Summary: [Not yet received / insert after supervisor meeting]
+   • Actions taken: [To be filled]
+   • Pending: [To be filled]
+
+5. Plan for Next Week
+   • Polish empty states, add print-friendly audit view if required, follow Week 4 UI spec.
+
+6. Additional Notes or Requests for Supervisor
+   • Confirm expected screenshot set for weekly evidence (which screens per role).
+
+7. Progress Status Checklist
+Task                              Completed? (Yes/No)    Comments
+Implemented planned functions/modules     Yes          Four dashboards + explainer
+Addressed supervisor feedback             No           Pending meeting
+Tested implemented features              Yes          Manual role-based testing
+Updated documentation                    Yes          WEEK3 team tasks cite UI files
+Identified next week's tasks             Yes          Pending Week 4
+
+Student Signature: _______________    Date: _______________
+
+
+================================================================================
+MEMBER 5: ADITI (CIHE240497)
+================================================================================
+
+1. Summary of Weekly Progress
+   • Progress: Maintained documentation for Week 3: README Week 3 summary, docs/WEEK3_
+     TEAM_TASKS.md, docs/architecture.md update, docs/README index, backend/README route
+     table; Week 2 doc note for role supersession.
+   • Key achievements: Troubleshooting notes for SQLite migration after pull; demo steps
+     for admin grant and auditor verify.
+   • Milestone: Single source of truth for team ownership and definition-of-done checklist.
+
+2. Functions/Procedures Implemented
+   • Documentation-only; supporting files:
+     README.md, docs/WEEK3_TEAM_TASKS.md, docs/architecture.md, docs/GIT_WORKFLOW.md
+     (unchanged but referenced), backend/README.md
+   • notebooks/01_environment_check.ipynb still valid for Python stack check.
+   • Tested: Yes, proofread links and commands Quick start; npm run build verified by team.
+
+3. Challenges Faced & Problem-Solving Approach
+   • Challenge: Keeping Week 2 and Week 3 narratives consistent for assessors.
+   • Approach: README labels Week 2 as archived; WEEK2_TEAM_TASKS top note points to Week 3.
+   • External help: None.
+
+4. Feedback from Supervisor & How It Was Addressed
+   • Summary: [Not yet received / insert after supervisor meeting]
+   • Actions taken: [To be filled]
+   • Pending: [To be filled]
+
+5. Plan for Next Week
+   • Add WEEK4_TEAM_TASKS.md when brief arrives; update README milestone; track Git remote
+     and collaborator list for report appendix.
+
+6. Additional Notes or Requests for Supervisor
+   • Request rubric for documentation vs code weighting if available.
+
+7. Progress Status Checklist
+Task                              Completed? (Yes/No)    Comments
+Implemented planned functions/modules     Yes          Docs + task split deliverables
+Addressed supervisor feedback             No           Pending meeting
+Tested implemented features              Yes          Link and command review
+Updated documentation                    Yes          Week 3 full pass
+Identified next week's tasks             Yes          Awaiting Week 4 brief
+
+Student Signature: _______________    Date: _______________
+
+
+================================================================================
+END OF FILE
+================================================================================

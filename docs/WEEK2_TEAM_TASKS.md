@@ -1,5 +1,7 @@
 # Week 2 — team task split (5 members)
 
+> **Note (Week 3+):** Product roles are now **admin**, **user**, **auditor**, **viewer** (replacing member/staff). See [WEEK3_TEAM_TASKS.md](./WEEK3_TEAM_TASKS.md).
+
 **Sprint goals:** development environment ready, Git workflow agreed, documentation scaffolded, **front-end ~20%** (login + role home pages), **back-end** authentication data (password + biometric template hash).
 
 Everyone should run the app once and attend the Week 2 meeting with one short demo screenshot or screen share.

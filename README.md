@@ -1,6 +1,6 @@
 # Blockchain-Based Access Control System (BAC)
 
-Course project — **9 weeks** (Week 1 complete; **Week 2** scope implemented in this repository).
+Course project — **9 weeks**. This repository includes **Week 2** and **Week 3** scope.
 
 ## Team
 
@@ -12,13 +12,16 @@ Course project — **9 weeks** (Week 1 complete; **Week 2** scope implemented in
 | Erum | CIHE250268 |
 | Aditi | CIHE240497 |
 
-## Week 2 summary
+## Week 3 summary (current)
 
-- **Front-end (~20%, all contribute):** Login / Register, role home pages — **Admin**, **Member**, **Staff**.
-- **Back-end:** Password hashing (`bcrypt`) + JWT; biometric **template hash** storage (no raw biometrics on disk).
-- **Engineering:** Python + Jupyter-ready dependencies, Git workflow doc, documentation layout under `docs/`.
+- **Front-end (~80%, all contribute):** **Login**; **User**, **Admin**, **Auditor**, **Viewer** dashboards; in-app explanation of **Full control** vs **Read/Write** vs read-only.
+- **Back-end:** Same auth + biometrics as Week 2; **folder permissions** recorded as **hash-linked chain blocks** (SQLite `chain_blocks`); **My access** by replaying the chain; **Auditor** (and Admin) can **verify** integrity.
+- **Task list / ownership:** [docs/WEEK3_TEAM_TASKS.md](docs/WEEK3_TEAM_TASKS.md).
 
-Detailed **per-member tasks:** [docs/WEEK2_TEAM_TASKS.md](docs/WEEK2_TEAM_TASKS.md).
+## Week 2 summary (archived)
+
+- Front-end ~20%: Login, **Member** / **Staff** (replaced in Week 3 by **User** / **Auditor**; old routes redirect).
+- **Per-member tasks:** [docs/WEEK2_TEAM_TASKS.md](docs/WEEK2_TEAM_TASKS.md).
 
 ## Prerequisites
 
@@ -50,7 +53,9 @@ npm run dev
 
 App: http://127.0.0.1:5173
 
-Register a user with role **admin**, **member**, or **staff**, then sign in. The app redirects to `/admin`, `/member`, or `/staff`.
+Register with role **admin**, **user**, **auditor**, or **viewer**, then sign in. Paths: `/admin`, `/user`, `/auditor`, `/viewer`.
+
+**Demo:** log in as admin → grant a folder to another registered user (by email) → log in as that user → open **My access**. As **auditor**, open **Blocks** + **Chain integrity**.
 
 ### 3. Jupyter (optional)
 
@@ -75,6 +80,7 @@ Workflow: [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md).
 ## Troubleshooting
 
 - **`Internal Server Error` on login:** Restart the API after updating code. If you previously used another password-hashing library, **delete** `backend/bac_access.db` and register again (old password hashes may be invalid for the current `bcrypt` verifier).
+- **Week 3 role / schema errors after `git pull`:** If SQLite was created under Week 2 only and you see weird enum or missing-table errors, **delete** `backend/bac_access.db` and restart the API (tables and `member`→`user` migration run on startup).
 - **Login works in Swagger but not in the app:** Start the API from the **`backend/`** folder so `bac_access.db` is created next to the app, and keep the UI dev server running (`npm run dev`) so `/api` proxies to port **8000**.
 
 ## Security notes (demo)

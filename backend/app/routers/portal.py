@@ -14,14 +14,47 @@ class PortalMessage(BaseModel):
 
 @router.get("/admin", response_model=PortalMessage)
 def admin_home(_user: User = Depends(require_roles(UserRole.ADMIN))):
-    return PortalMessage(role="admin", message="Administrator console — manage policies and users (Week 2 scaffold).")
+    return PortalMessage(
+        role="admin",
+        message="Admin dashboard — manage folder permissions and record grants on the permission chain (Week 3).",
+    )
 
 
-@router.get("/member", response_model=PortalMessage)
-def member_home(_user: User = Depends(require_roles(UserRole.MEMBER))):
-    return PortalMessage(role="member", message="Member area — view granted resources (Week 2 scaffold).")
+@router.get("/user", response_model=PortalMessage)
+def user_home(_user: User = Depends(require_roles(UserRole.USER))):
+    return PortalMessage(
+        role="user",
+        message="User home — folders and access levels assigned to you appear under My access.",
+    )
 
 
-@router.get("/staff", response_model=PortalMessage)
-def staff_home(_user: User = Depends(require_roles(UserRole.STAFF))):
-    return PortalMessage(role="staff", message="Staff workspace — operational tasks and approvals (Week 2 scaffold).")
+@router.get("/auditor", response_model=PortalMessage)
+def auditor_home(_user: User = Depends(require_roles(UserRole.AUDITOR))):
+    return PortalMessage(
+        role="auditor",
+        message="Auditor — inspect append-only chain blocks and run integrity verification.",
+    )
+
+
+@router.get("/viewer", response_model=PortalMessage)
+def viewer_home(_user: User = Depends(require_roles(UserRole.VIEWER))):
+    return PortalMessage(
+        role="viewer",
+        message="Viewer — read-focused access; folder visibility follows on-chain grants (typically read level).",
+    )
+
+
+@router.get("/member", response_model=PortalMessage, deprecated=True)
+def member_legacy(_user: User = Depends(require_roles(UserRole.USER))):
+    return PortalMessage(
+        role="user",
+        message="User home — folders and access levels assigned to you appear under My access.",
+    )
+
+
+@router.get("/staff", response_model=PortalMessage, deprecated=True)
+def staff_legacy(_user: User = Depends(require_roles(UserRole.AUDITOR))):
+    return PortalMessage(
+        role="auditor",
+        message="Auditor — inspect append-only chain blocks and run integrity verification.",
+    )

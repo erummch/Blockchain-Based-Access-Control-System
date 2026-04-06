@@ -10,6 +10,7 @@
   --accent-admin: #a78bfa;
   --accent-member: #5eead4;
   --accent-staff: #fcd34d;
+  --accent-viewer: #7dd3fc;
   --radius: 12px;
   font-family: "DM Sans", system-ui, sans-serif;
   background: var(--bg);
@@ -284,4 +285,95 @@ body {
 
 .kv li:last-child {
   border-bottom: none;
+}
+
+.error.small,
+.success.small {
+  font-size: 0.88rem;
+  margin: 0.5rem 0 0;
+}
+
+.success.small {
+  color: #86efac;
+}
+
+.explainer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.explainer-card {
+  background: #0b1018;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.explainer-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+
+.explainer-card ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.grant-form {
+  margin-top: 1rem;
+  max-width: 420px;
+}
+
+.block {
+  display: block;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.data-table th,
+.data-table td {
+  text-align: left;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.data-table th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.chain-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.chain-card {
+  background: #0b1018;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.chain-card header {
+  margin-bottom: 0.5rem;
+}
+
+.payload-pre {
+  margin: 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--muted);
 }

@@ -56,3 +56,30 @@ export function enrollBiometric(templateBase64, notes) {
 export function biometricStatus() {
   return request("/auth/biometric/status");
 }
+
+export function fetchFolders() {
+  return request("/folders");
+}
+
+export function fetchMyAccess() {
+  return request("/access/me");
+}
+
+export function grantFolderAccess(granteeEmail, folderId, level) {
+  return request("/access/grant", {
+    method: "POST",
+    body: JSON.stringify({
+      grantee_email: granteeEmail,
+      folder_id: folderId,
+      level,
+    }),
+  });
+}
+
+export function fetchChainBlocks() {
+  return request("/chain/blocks");
+}
+
+export function verifyChain() {
+  return request("/chain/verify");
+}

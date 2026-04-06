@@ -2,8 +2,9 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import { useAuth } from "./auth/AuthContext.jsx";
 import LoginPage from "./pages/LoginPage.jsx";
 import AdminPage from "./pages/AdminPage.jsx";
-import MemberPage from "./pages/MemberPage.jsx";
-import StaffPage from "./pages/StaffPage.jsx";
+import UserPage from "./pages/UserPage.jsx";
+import AuditorPage from "./pages/AuditorPage.jsx";
+import ViewerPage from "./pages/ViewerPage.jsx";
 
 function RoleRoute({ role, children }) {
   const { user, loading } = useAuth();
@@ -29,6 +30,8 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={user && !loading ? <Navigate to={`/${user.role}`} replace /> : <LoginPage />} />
+      <Route path="/member" element={<Navigate to="/user" replace />} />
+      <Route path="/staff" element={<Navigate to="/auditor" replace />} />
       <Route
         path="/admin"
         element={
@@ -38,18 +41,26 @@ export default function App() {
         }
       />
       <Route
-        path="/member"
+        path="/user"
         element={
-          <RoleRoute role="member">
-            <MemberPage />
+          <RoleRoute role="user">
+            <UserPage />
           </RoleRoute>
         }
       />
       <Route
-        path="/staff"
+        path="/auditor"
         element={
-          <RoleRoute role="staff">
-            <StaffPage />
+          <RoleRoute role="auditor">
+            <AuditorPage />
+          </RoleRoute>
+        }
+      />
+      <Route
+        path="/viewer"
+        element={
+          <RoleRoute role="viewer">
+            <ViewerPage />
           </RoleRoute>
         }
       />

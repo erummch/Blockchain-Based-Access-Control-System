@@ -10,7 +10,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
-  const [role, setRole] = useState("member");
+  const [role, setRole] = useState("user");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -41,7 +41,7 @@ export default function LoginPage() {
           <span className="logo-mark">BAC</span>
           <div>
             <h1>Access Control</h1>
-            <p className="muted small">Blockchain-Based Access Control System — Week 2</p>
+            <p className="muted small">Blockchain-Based Access Control System — Week 3</p>
           </div>
         </header>
 
@@ -64,8 +64,9 @@ export default function LoginPage() {
               <label className="label">
                 Role
                 <select className="input" value={role} onChange={(e) => setRole(e.target.value)}>
-                  <option value="member">Member</option>
-                  <option value="staff">Staff</option>
+                  <option value="user">User</option>
+                  <option value="viewer">Viewer</option>
+                  <option value="auditor">Auditor</option>
                   <option value="admin">Admin</option>
                 </select>
               </label>

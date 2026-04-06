@@ -3,13 +3,16 @@ import { useAuth } from "../auth/AuthContext.jsx";
 
 const labels = {
   admin: { title: "Administrator", accent: "var(--accent-admin)" },
-  member: { title: "Member", accent: "var(--accent-member)" },
-  staff: { title: "Staff", accent: "var(--accent-staff)" },
+  user: { title: "User", accent: "var(--accent-member)" },
+  auditor: { title: "Auditor", accent: "var(--accent-staff)" },
+  viewer: { title: "Viewer", accent: "var(--accent-viewer)" },
+  member: { title: "User", accent: "var(--accent-member)" },
+  staff: { title: "Auditor", accent: "var(--accent-staff)" },
 };
 
 export default function RoleLayout({ role, children, extra }) {
   const { user, logout } = useAuth();
-  const meta = labels[role];
+  const meta = labels[role] ?? labels.user;
 
   return (
     <div className="shell dashboard">
